@@ -1,4 +1,4 @@
-# NoteMaster by FlashFlow
+# NoteMaster by FlashFlow 
 
 Turn your PDFs, links and notes into cited answers, study guides, flashcards, quizzes and audio walkthroughs.
 
