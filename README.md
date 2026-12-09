@@ -54,3 +54,5 @@ Generated content can be wrong, incomplete or out of date, and can misattribute 
 ## Contributing
 
 Issues and pull requests are welcome. Please open an issue before starting anything large so we can agree the approach first. Contributions are covered by the repository's CLA.
+
+The NoteMaster codebase is licensed under the Apache License 2.0. The NoteMaster name, logo, and custom visual assets are Copyright (c) 2026 FlashFlow-Study, All Rights Reserved.
