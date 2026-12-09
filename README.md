@@ -1,4 +1,17 @@
-# NoteMaster by FlashFlow
+# NoteMaster by FlashFlow 
+
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fnotemaster.flashflowstudy.com&label=notemaster.flashflowstudy.com&logo=googlechrome&logoColor=white)](https://notemaster.flashflowstudy.com)
+[![License](https://img.shields.io/github/license/FlashFlow-Study/NoteMaster)](/LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/FlashFlow-Study/NoteMaster)](/commits/main)
+[![Repo size](https://img.shields.io/github/repo-size/FlashFlow-Study/NoteMaster)](https://github.com/FlashFlow-Study/NoteMaster)
+[![GitHub stars](https://img.shields.io/github/stars/FlashFlow-Study/NoteMaster?style=flat)](https://github.com/FlashFlow-Study/NoteMaster/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/FlashFlow-Study/NoteMaster?style=flat)](/forks)
+[![GitHub issues](https://img.shields.io/github/issues/FlashFlow-Study/NoteMaster)](/issues)
+[![Contributors](https://img.shields.io/github/contributors/FlashFlow-Study/NoteMaster)](/graphs/contributors)
+
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
 Turn your PDFs, links and notes into cited answers, study guides, flashcards, quizzes and audio walkthroughs.
 
