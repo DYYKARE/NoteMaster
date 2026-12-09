@@ -1,0 +1,72 @@
+{
+  "name": "Notebook",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Notebook title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description of what this notebook covers"
+    },
+    "emoji": {
+      "type": "string",
+      "description": "Cover emoji",
+      "default": "\ud83d\udcd8"
+    },
+    "gen_day": {
+      "type": "string",
+      "description": "UTC day (YYYY-MM-DD) the generation counter belongs to"
+    },
+    "gen_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Studio generations started on gen_day, capped per day"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "name": "Artifact",
+  "type": "object",
+  "properties": {
+    "notebook_id": {
+      "type": "string",
+      "description": "Notebook this study output belongs to"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "study_guide",
+        "faq",
+        "timeline",
+        "briefing",
+        "flashcards",
+        "quiz",
+        "audio"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "gray",
+        "yellow",
+        "green",
+        "pink",
+        "red"
+      ],
+      "default": "study_guide"
+    },
+    "title": {
+      "type": "string",
+      "description": "Artifact title"
+    },
+    "content": {
+      "type": "string",
+      "description": "Markdown body, or the spoken script for audio"
+    },
+    "data": {
+      "type": "object",
+      "description": "Structured payload: cards, questions, or audio url"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "done",
+        "failed"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "done",
+      "description": "Whether this output is being written, finished, or last failed"
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO timestamp of when this output was last generated"
+    }
+  },
+  "required": [
+    "notebook_id",
+    "kind",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
