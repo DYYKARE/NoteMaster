@@ -14,12 +14,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Trash2 } from "lucide-react";
-
-function sourceFallback(count) {
-  if (count == null) return "No description yet.";
-  if (count === 0) return "No sources yet.";
-  return count === 1 ? "1 source" : `${count} sources`;
-}
+import { sourceFallback } from "./source-fallback";
 
 export default function NotebookCard({ notebook }) {
   const [deleting, setDeleting] = useState(false);

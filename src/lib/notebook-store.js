@@ -14,14 +14,15 @@ async function withSourceCounts(notebooks) {
       try {
         const sourceCount = await base44.entities.Source.count({ notebook_id: notebook.id });
         return { ...notebook, sourceCount };
-      } catch {
+      } catch (error) {
+        console.warn("Could not count sources for notebook", notebook.id, error);
         return notebook;
       }
     }),
   );
 }
 
-export function useNotebooks() {
+export function useNotebooks({ withSourceCounts: includeSourceCounts = false } = {}) {
   const [items, setItems] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -35,7 +36,10 @@ export function useNotebooks() {
       setLoading(true);
       setError(null);
       base44.entities.Notebook.list({ sort: "-updated_date", limit: 50 })
-        .then((page) => withSourceCounts(page.items || []))
+        .then((page) => {
+          const notebooks = page.items || [];
+          return includeSourceCounts ? withSourceCounts(notebooks) : notebooks;
+        })
         .then((notebooks) => {
           if (alive) {
             setItems(notebooks);
@@ -55,7 +59,7 @@ export function useNotebooks() {
       alive = false;
       listeners.delete(load);
     };
-  }, [revision]);
+  }, [revision, includeSourceCounts]);
 
   return { items, error, loading, retry };
 }
