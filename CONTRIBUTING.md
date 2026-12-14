@@ -62,6 +62,20 @@ If you notice that you can see or reach someone else's notebooks, stop and repor
 - No new dependencies without discussing it in an issue first, especially anything that adds telemetry or a client-side tracker.
 - No analytics, no tracking pixels, no third-party scripts that collect user data.
 
+## Use of AI tools
+
+AI-assisted contributions are welcome, but they must be disclosed.
+
+If you used an AI tool (for example ChatGPT, Claude, Copilot, Cursor or Codex) to write or substantially help with any part of your contribution, state this in your pull request notes. Please include:
+
+- **Which tool(s)** you used
+- **What it was used for** (e.g. generating code, writing tests, drafting documentation, debugging)
+- **Which parts** of the PR were affected, if it wasn't the whole thing
+
+You are responsible for everything you submit, whether or not an AI helped write it. Before opening a PR, make sure you have read, understood and tested the code, and that it follows this project's style and licence. PRs that contain undisclosed AI-generated content may be asked to be revised or may be closed.
+
+Minor uses such as spell-checking or autocomplete of a few characters don't need to be disclosed.
+
 ## Tests
 
 Server function changes need tests. Run the existing suite before opening a pull request and keep CI green; a red check will block the merge.
