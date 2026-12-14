@@ -40,6 +40,21 @@ These are the constraints most pull requests get asked to change, so it saves ti
 4. Mobile first, and accessible. Most people use this on a phone. Tap targets of at least 40px, real labels on icon buttons, visible focus states, sensible heading order.
 5. This repository is NoteMaster only. FlashFlow is a separate app with its own repository; do not add FlashFlow code here.
 
+## Testing on a real account
+
+Please don't create notebooks, or use anyone else's account, on the live NoteMaster app to test your change. Notebooks are private, and test data left in someone's account is confusing and hard to clean up.
+
+If you need to test on a real account:
+
+1. Comment on your issue or draft PR and ask an admin for a test account.
+2. Say what you need to test, such as adding a link source or generating flashcards, so the admin can set it up for that.
+3. Use only the account you are given, and don't share its details.
+4. Tell the admin when you're done so the account can be removed.
+
+Test accounts are for testing your change only. Admins may remove them and their data at any time.
+
+If you notice that you can see or reach someone else's notebooks, stop and report it privately as described in [SECURITY.md](SECURITY.md) rather than in a public issue.
+
 ## Code style
 
 - Match the file you are editing rather than reformatting it. A diff full of style changes hides the actual fix.
