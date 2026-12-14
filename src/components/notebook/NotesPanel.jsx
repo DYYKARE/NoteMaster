@@ -72,7 +72,17 @@ export default function NotesPanel({ notebookId, notes, setNotes }) {
               {saving && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
               Save note
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setTitle("");
+                setContent("");
+                setError("");
+                setOpen(false);
+              }}
+            >
               Cancel
             </Button>
           </div>
