@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { base44 } from "@/api/base44Client";
 import { refreshNotebooks } from "@/lib/notebook-store";
@@ -23,23 +23,7 @@ function sourceFallback(count) {
 
 export default function NotebookCard({ notebook }) {
   const [deleting, setDeleting] = useState(false);
-  const [sourceCount, setSourceCount] = useState(null);
   const description = notebook.description?.trim();
-
-  useEffect(() => {
-    if (description) return undefined;
-    let alive = true;
-    base44.entities.Source.count({ notebook_id: notebook.id })
-      .then((count) => {
-        if (alive) setSourceCount(count);
-      })
-      .catch(() => {
-        if (alive) setSourceCount(null);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [notebook.id, description]);
 
   const remove = async () => {
     setDeleting(true);
@@ -74,7 +58,7 @@ export default function NotebookCard({ notebook }) {
           {notebook.title}
         </span>
         <span className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-muted-foreground">
-          {description || sourceFallback(sourceCount)}
+          {description || sourceFallback(notebook.sourceCount)}
         </span>
         <span className="mt-auto pt-4 text-[11px] text-muted-foreground">Updated {updated}</span>
       </Link>

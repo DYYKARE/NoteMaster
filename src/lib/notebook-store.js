@@ -7,6 +7,20 @@ export function refreshNotebooks() {
   listeners.forEach((listener) => listener());
 }
 
+async function withSourceCounts(notebooks) {
+  return Promise.all(
+    notebooks.map(async (notebook) => {
+      if (notebook.description?.trim()) return notebook;
+      try {
+        const sourceCount = await base44.entities.Source.count({ notebook_id: notebook.id });
+        return { ...notebook, sourceCount };
+      } catch {
+        return notebook;
+      }
+    }),
+  );
+}
+
 export function useNotebooks() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState(null);
@@ -21,9 +35,10 @@ export function useNotebooks() {
       setLoading(true);
       setError(null);
       base44.entities.Notebook.list({ sort: "-updated_date", limit: 50 })
-        .then((page) => {
+        .then((page) => withSourceCounts(page.items || []))
+        .then((notebooks) => {
           if (alive) {
-            setItems(page.items || []);
+            setItems(notebooks);
             setLoading(false);
           }
         })
