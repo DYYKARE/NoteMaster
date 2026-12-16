@@ -84,7 +84,7 @@ export default function SourcesPanel({ notebookId, sources, onReload }) {
               <button
                 type="button"
                 onClick={() => remove(source)}
-                className="mt-0.5 shrink-0 rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
+                className="mt-0.5 shrink-0 rounded p-1 text-muted-foreground opacity-100 transition-opacity hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)_and_(min-width:1024px)]:opacity-0 [@media(hover:hover)_and_(min-width:1024px)]:group-hover:opacity-100"
                 aria-label={`Remove ${source.title}`}
               >
                 <Trash2 className="h-3.5 w-3.5" />
