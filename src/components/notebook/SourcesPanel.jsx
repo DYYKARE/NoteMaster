@@ -17,6 +17,19 @@ import { FileText, Link2, NotebookPen, Plus, Trash2 } from "lucide-react";
 
 const ICONS = { pdf: FileText, link: Link2, text: NotebookPen, file: FileText };
 
+export function formatSourceLength(source) {
+  if (source.word_count) {
+    return `${source.word_count.toLocaleString("en-US")} words`;
+  }
+
+  const charCount = Number(source.char_count) || 0;
+  if (charCount < 1000) {
+    return `${charCount.toLocaleString("en-US")} chars`;
+  }
+
+  return `${Math.round(charCount / 1000)}k chars`;
+}
+
 export default function SourcesPanel({ notebookId, sources, onReload }) {
   const [adding, setAdding] = useState(false);
   const [preview, setPreview] = useState(null);
@@ -84,16 +97,14 @@ export default function SourcesPanel({ notebookId, sources, onReload }) {
                   </span>
                   <span className="block text-[11px] text-muted-foreground">
                     {source.kind === "link" ? "Web page" : source.kind === "pdf" ? "PDF" : "Text"} ·{" "}
-                    {source.word_count
-                      ? `${source.word_count.toLocaleString("en-US")} words`
-                      : `${Math.round((source.char_count || 0) / 1000)}k chars`}
+                    {formatSourceLength(source)}
                   </span>
                 </span>
               </button>
               <button
                 type="button"
-                onClick={() => setConfirming(source)}
-                className="mt-0.5 shrink-0 rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
+                onClick={() => remove(source)}
+                className="mt-0.5 shrink-0 rounded p-1 text-muted-foreground opacity-100 transition-opacity hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)_and_(min-width:1024px)]:opacity-0 [@media(hover:hover)_and_(min-width:1024px)]:group-hover:opacity-100"
                 aria-label={`Remove ${source.title}`}
               >
                 <Trash2 className="h-3.5 w-3.5" />
