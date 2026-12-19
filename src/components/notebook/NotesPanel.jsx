@@ -82,7 +82,17 @@ export default function NotesPanel({ notebookId, notes, setNotes }) {
               {saving && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
               Save note
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setTitle("");
+                setContent("");
+                setError("");
+                setOpen(false);
+              }}
+            >
               Cancel
             </Button>
           </div>
@@ -102,7 +112,7 @@ export default function NotesPanel({ notebookId, notes, setNotes }) {
             <button
               type="button"
               onClick={() => remove(note)}
-              className="rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
+              className="rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`Delete ${note.title}`}
             >
               <Trash2 className="h-3.5 w-3.5" />
